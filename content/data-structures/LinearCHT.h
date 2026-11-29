@@ -32,8 +32,8 @@ struct CHT {
     }
     T query(T x) {
         int s = sz(q)-1;
-        while (s > 0 && q[s].isect(q[--s]) < x)
-            q.pop_back();
+        while (s > 0 && q[s].isect(q[s-1]) < x)
+            s--, q.pop_back();
         auto [m, b] = q.back();
         return m * x + b;
     }
